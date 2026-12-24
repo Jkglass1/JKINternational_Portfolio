@@ -1,0 +1,82 @@
+/* ==========================================================================
+   JK International - Interactive studio
+   Space finder, glass comparison and project portfolio.
+   Uses the tokens in jk-modern.css; load after it.
+   ========================================================================== */
+.st-section { padding: 90px 0; }
+.st-section--soft { background: var(--m-surface); }
+.st-section [hidden] { display: none !important; }
+.st-section h2 { text-wrap: balance; }
+
+/* Shared choice chips */
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-chip {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--m-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--m-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.st-chip:hover { border-color: var(--m-ink); }
+.st-chip[aria-pressed="true"] { background: var(--m-ink); border-color: var(--m-ink); color: #fff; }
+.st-section :is(button, a, select):focus-visible { outline: 3px solid var(--m-sky); outline-offset: 2px; }
+
+/* --- 1. Space finder ----------------------------------------------------- */
+.sf-tabs { justify-content: center; margin-bottom: 30px; }
+.sf-tabs .st-chip[aria-selected="true"] { background: var(--m-ink); border-color: var(--m-ink); color: #fff; }
+.sf-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.sf-photo { overflow: hidden; border-radius: var(--m-radius); aspect-ratio: 4 / 3; }
+.sf-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sf-body h3 { margin: 0 0 8px; color: var(--m-ink); font-size: 28px; }
+.sf-body > p { margin: 0 0 16px; color: var(--m-body); font-size: 16px; line-height: 1.6; }
+.sf-list { margin: 0 0 24px; padding: 0; list-style: none; border-top: 1px solid var(--m-line); }
+.sf-list a { display: flex; align-items: center; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--m-line); color: var(--m-ink); text-decoration: none; transition: padding-left .3s var(--m-ease); }
+.sf-list a:hover { padding-left: 12px; }
+.sf-list strong { display: block; font-size: 16px; }
+.sf-list small { display: block; color: var(--m-body); font-size: 14px; line-height: 1.5; }
+.sf-list i { margin-left: auto; font-style: normal; font-size: 20px; color: #15803d; }
+
+/* --- 2. Comparison ------------------------------------------------------- */
+.cmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cmp-col { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--m-line); border-radius: var(--m-radius); background: #fff; }
+.cmp-col select { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: var(--m-ink); font-size: 16px; font-weight: 700; }
+.cmp-col dl { flex: 1; margin: 8px 0 18px; }
+.cmp-row { min-height: 104px; padding: 16px 0; border-bottom: 1px solid var(--m-line); }
+.cmp-row dt { color: var(--m-muted); font-size: 13px; font-weight: 600; }
+.cmp-row dd { margin: 4px 0 0; color: var(--m-ink); font-size: 15px; font-weight: 600; line-height: 1.5; }
+
+/* --- 3. Portfolio -------------------------------------------------------- */
+.pf-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.pf-city { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--m-body); font-size: 14px; font-weight: 600; }
+.pf-city select { min-height: 44px; padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: var(--m-ink); font-size: 14px; }
+.pf-status { margin: 18px 0; color: var(--m-muted); font-size: 14px; }
+.pf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-bottom: 30px; }
+.pf-card { position: relative; overflow: hidden; border-radius: var(--m-radius); aspect-ratio: 7 / 6; background: var(--m-ink); }
+.pf-cover { position: absolute; inset: 0; display: block; color: #fff !important; text-decoration: none !important; }
+.pf-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--m-ease); }
+.pf-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 16, 51, .05) 35%, rgba(11, 16, 51, .9)); }
+.pf-cover:hover img, .pf-cover:focus-visible img { transform: scale(1.06); }
+.pf-text { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2; }
+.pf-text strong { display: block; font-size: 20px; line-height: 1.25; }
+.pf-text span { font-size: 14px; color: rgba(255, 255, 255, .86); }
+.pf-count { position: absolute; top: 14px; right: 14px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: rgba(11, 16, 51, .78); font-size: 12px; font-weight: 600; }
+
+@media (max-width: 991px) {
+  .st-section { padding: 64px 0; }
+  .sf-panel { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  .cmp-row { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .pf-grid { grid-template-columns: minmax(0, 1fr); }
+  .sf-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 4px; }
+  .sf-tabs .st-chip { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-cover img, .sf-list a { transition: none; }
+}

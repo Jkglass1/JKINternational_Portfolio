@@ -206,11 +206,17 @@
   }
 })();
 
-/* --- Pillar cards: soft glow follows the cursor --- */
+/* --- Pillar cards and page heroes: soft glow follows the cursor --- */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(hover: hover)').matches) return;
-  document.querySelectorAll('.jk-pillar').forEach(function (card) {
+  document.querySelectorAll('.division-page-hero').forEach(function (hero) {
+    var light = document.createElement('div');
+    light.className = 'm-hero-light';
+    light.setAttribute('aria-hidden', 'true');
+    hero.appendChild(light);
+  });
+  document.querySelectorAll('.jk-pillar, .division-page-hero').forEach(function (card) {
     card.addEventListener('pointermove', function (e) {
       var r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -224,3 +230,9 @@
   var year = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = year; });
 })();
+
+/* --- Links to a single product: line up again once every image has its size --- */
+window.addEventListener('load', function () {
+  var target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (target && target.matches('.product-item-card, .jk-anchor')) target.scrollIntoView();
+});
