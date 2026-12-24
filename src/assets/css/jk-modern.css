@@ -1795,3 +1795,24 @@ h2, h3 { font-weight: 800; }
   }
 }
 
+
+/* --- 21. Site-wide finish ------------------------------------------------ */
+/* Inner-page heroes: soft light follows the cursor (position set in jk-ux.js) */
+.m-hero-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252, 0.2), transparent 70%);
+  transition: opacity 0.5s;
+}
+
+.division-page-hero:hover .m-hero-light { opacity: 1; }
+
+/* The phone icon is white, so darken it on the light scrolled header */
+.header.shrink .header-btn-phone img { filter: brightness(0); }
+
+/* Menu links to a single product: allow for the 100px the card moves up as it fades in */
+.product-item-card[id],
+.jk-anchor { scroll-margin-top: 100px; }
